@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typewise IELTS · 雅思机考打字训练</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="commerce.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">T</span><span>typewise<span class="brand-dot">.</span></span></a>
+        <nav class="nav">
+          <button class="nav-item active" data-view="home"><span>⌂</span>今日训练</button>
+          <button class="nav-item" data-view="library"><span>▤</span>素材库</button>
+          <button class="nav-item" data-view="import"><span>＋</span>导入文章</button>
+          <button class="nav-item" data-view="progress"><span>◔</span>我的进度</button>
+          <button class="nav-item" data-view="membership"><span>◇</span>会员与套餐</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card"><span class="fire">✦</span><div><strong id="streakValue">1</strong> 天连续训练<br /><small>保持节奏，你做得很好</small></div></div>
+          <button class="profile" id="profileButton"><span class="avatar" id="avatarInitial">Y</span><span><strong id="profileName">登录以保存进度</strong><small id="profilePlan">免费计划</small></span><span class="more">•••</span></button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar"><button class="mobile-menu" aria-label="打开菜单">☰</button><div class="crumb">备考 / <strong id="crumbTitle">今日训练</strong></div><div class="top-actions"><button id="loginButton" class="login-button">登录 / 注册</button><button class="icon-button" aria-label="帮助">?</button></div></header>
+
+        <section id="homeView" class="view active">
+          <div class="hero"><div><p class="eyebrow">IELTS COMPUTER-DELIVERED</p><h1>让手指跟上你的思路。</h1><p class="hero-copy">用真实雅思语料训练英文输入，在考场把注意力留给观点和结构。</p></div><div class="hero-art" aria-hidden="true"><span>⌨</span><i></i><b></b></div></div>
+          <div class="quota-card"><div class="quota-head"><span>今日免费练习</span><strong><span id="quotaUsed">0</span> / 3 篇</strong></div><div class="progress-track"><i id="quotaBar"></i></div><p id="quotaHint">今天还可以解锁 3 篇文章</p></div>
+          <div class="section-heading"><div><h2>选择今天的第一篇</h2><p>从主流题型开始，约 10 分钟完成一篇。</p></div><button class="text-button" data-view-target="library">查看全部素材 →</button></div>
+          <div id="featuredList" class="article-grid"></div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="page-title"><div><p class="eyebrow">MATERIAL LIBRARY</p><h1>素材库</h1><p>精选机考常见写作话题与高频词汇。</p></div><button class="primary-button" data-view-target="import">＋ 导入我的文章</button></div>
+          <div class="filters" id="filters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="writing">写作范文</button><button class="filter" data-filter="vocabulary">词汇训练</button><button class="filter" data-filter="custom">我的文章</button></div>
+          <div id="libraryList" class="library-list"></div>
+        </section>
+
+        <section id="importView" class="view narrow-view">
+          <div class="page-title"><div><p class="eyebrow">PERSONAL MATERIAL</p><h1>导入你的文章</h1><p>粘贴英文文本，下一次练习就能使用。</p></div></div>
+          <form id="importForm" class="import-card">
+            <label>文章标题<input id="articleTitle" required maxlength="60" placeholder="例如：剑桥雅思 18 Test 1 Task 2" /></label>
+            <label>分类<select id="articleType"><option value="writing">写作范文</option><option value="vocabulary">词汇训练</option></select></label>
+            <label>英文正文<textarea id="articleText" required minlength="20" placeholder="粘贴你想练习的英文文章或单词列表…"></textarea><small id="wordCount">0 words</small></label>
+            <div class="import-tip"><span>✦</span> 支持段落、标点和数字。建议每篇控制在 80–250 词，便于一次完整练习。</div>
+            <button class="primary-button submit" type="submit">保存并开始练习 →</button>
+          </form>
+        </section>
+
+        <section id="progressView" class="view">
+          <div class="page-title"><div><p class="eyebrow">YOUR PROGRESS</p><h1>练习进度</h1><p>每一次准确输入，都会让考场更从容。</p></div></div>
+          <div class="stats-grid"><div><span>累计练习</span><strong id="statSessions">0</strong><small>篇文章</small></div><div><span>平均速度</span><strong id="statWpm">—</strong><small>WPM</small></div><div><span>平均准确率</span><strong id="statAccuracy">—</strong><small>Accuracy</small></div></div>
+          <div class="history-card"><h2>最近记录</h2><div id="historyList" class="history-list"><p class="empty">完成第一篇练习后，记录会显示在这里。</p></div></div>
+        </section>
+
+        <section id="membershipView" class="view">
+          <div class="page-title"><div><p class="eyebrow">MEMBERSHIP</p><h1>选择你的练习节奏</h1><p>免费入门；需要高频训练时，再升级会员。</p></div></div>
+          <div id="planGrid" class="plan-grid"></div>
+          <div class="membership-note"><strong>如何收费？</strong><span>订阅按月自动续费，可随时取消。付款将在接入正式支付服务后完成；本地预览不会产生任何扣费。</span></div>
+        </section>
+
+        <section id="practiceView" class="view practice-view">
+          <button class="back-button" data-view-target="home">← 返回素材库</button>
+          <div class="practice-top"><div><p class="eyebrow" id="practiceCategory">WRITING TASK 2</p><h1 id="practiceTitle">文章标题</h1></div><div class="practice-stats"><div><strong id="timer">00:00</strong><span>用时</span></div><div><strong id="liveWpm">0</strong><span>WPM</span></div><div><strong id="liveAccuracy">100%</strong><span>准确率</span></div></div></div>
+          <div class="typing-card"><div class="typing-toolbar"><span>跟打模式</span><span><kbd>Tab</kbd> 重新开始</span></div><p id="targetText" class="target-text"></p><textarea id="typingInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="点击这里开始输入…"></textarea><div class="typing-footer"><span id="typingStatus">准备好后，开始输入第一行。</span><button id="restartButton" class="text-button">重新开始</button></div></div>
+        </section>
+
+        <section id="resultView" class="view result-view"><div class="result-card"><div class="result-icon">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>很棒，完成一篇！</h1><p id="resultSub">你已完成本次打字训练。</p><div class="result-stats"><div><strong id="resultWpm">0</strong><span>WPM</span></div><div><strong id="resultAccuracy">0%</strong><span>准确率</span></div><div><strong id="resultTime">00:00</strong><span>用时</span></div></div><div class="result-actions"><button class="secondary-button" data-view-target="home">回到首页</button><button id="nextArticle" class="primary-button">下一篇练习 →</button></div></div></section>
+      </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="authModal" class="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">TYPEWISE ACCOUNT</p><h2 id="authTitle">创建账号</h2><p id="authDescription">注册后可在不同设备保存你的文章和学习记录。</p><form id="authForm"><label>昵称<input id="authName" required maxlength="30" placeholder="例如：小雅" /></label><label>邮箱<input id="authEmail" required type="email" placeholder="you@example.com" /></label><button class="primary-button" type="submit">继续</button></form><p class="modal-foot">当前为本地演示注册。生产版请在 <code>product.config.js</code> 配置认证服务。</p></div></div>
+    <div id="checkoutModal" class="modal" aria-hidden="true"><div class="modal-card checkout-card"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">UPGRADE PLAN</p><h2 id="checkoutTitle">升级会员</h2><p id="checkoutDescription">付款功能尚未配置。</p><div class="checkout-summary"><span>所选套餐</span><strong id="checkoutPlan">—</strong></div><button id="demoActivate" class="secondary-button">仅演示：开通此套餐</button><p class="modal-foot">此按钮仅改变当前浏览器的演示状态，不会发起支付。</p></div></div>
+    <script src="product.config.js"></script><script src="app.js"></script>
+  </body>
+</html>
